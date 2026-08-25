@@ -24,7 +24,13 @@ Add a RavenSettings section to your appsettings.json:
 },
 ```
 
-Note that `CertFilePath` and `CertPassword` are optional. If you use a certificate to connect to your database, this should be a path relative to the content root. Is your certificate stored outside your code? See [manual configuration](https://github.com/JudahGabriel/RavenDB.DependencyInjection#manual-configuration).
+Note that `CertFilePath` and `CertPassword` are optional. `CertFilePath` may be:
+
+- a path relative to the content root (`"cluster.client.certificate.pfx"`)
+- a home-relative path (`"~/.keys/cluster.client.certificate.pfx"`), resolved to the current user's profile directory on both Linux and Windows
+- an absolute path
+
+If your certificate is stored outside the filesystem, see [manual configuration](https://github.com/JudahGabriel/RavenDB.DependencyInjection#manual-configuration).
 
 Then in Startup.cs, tell Raven to use this database and add it to the DI container:
 

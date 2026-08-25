@@ -17,6 +17,8 @@ The [appsettings.json](https://github.com/JudahGabriel/RavenDB.DependencyInjecti
   },
 ```
 
+`CertFilePath` may be relative to the content root, home-relative (`~/.keys/cluster.client.certificate.pfx`), or absolute.
+
 ## Startup.cs
 [Startup.cs](https://github.com/JudahGabriel/RavenDB.DependencyInjection/blob/master/Sample/Startup.cs#L36) loads the appsettings and adds a Raven `IDocumentStore` singleton to the dependency injection services.
 

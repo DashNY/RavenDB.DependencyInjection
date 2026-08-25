@@ -111,7 +111,9 @@ namespace Raven.DependencyInjection
 
             if (!string.IsNullOrEmpty(certRelativePath))
             {
-                var certFilePath = Path.Combine(options?.HostEnvironment?.ContentRootPath ?? string.Empty, certRelativePath);
+                var certFilePath = CertFilePathResolver.Resolve(
+                    certRelativePath,
+                    options?.HostEnvironment?.ContentRootPath);
                 if (!File.Exists(certFilePath))
                 {
                     throw new InvalidOperationException($"The Raven certificate file, {certRelativePath} is missing. Expected it at {certFilePath}.");
